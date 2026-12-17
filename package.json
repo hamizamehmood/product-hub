@@ -1,0 +1,16 @@
+{
+  "name": "product-hub",
+  "version": "2.0.0",
+  "description": "Hemi's Store — Modern E-Commerce Storefront & Admin Dashboard on Vercel + Supabase",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "bcryptjs": "^2.4.3"
+  }
+}

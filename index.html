@@ -3,71 +3,214 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hemi's Store</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/minty/bootstrap.min.css">
+  <title>Hemi's Store — Modern Online Shopping</title>
+  <meta name="description" content="Shop curated electronics, footwear, fashion, home appliances, accessories, and skincare at Hemi's Store with Cash on Delivery and fast checkout.">
+  <link rel="canonical" href="https://product-hub-gamma-red.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://product-hub-gamma-red.vercel.app/">
+  <meta property="og:title" content="Hemi's Store — Modern Online Shopping">
+  <meta property="og:description" content="Everyday essentials curated for modern living — fast checkout and Cash on Delivery across Pakistan.">
+  <meta property="og:image" content="https://product-hub-gamma-red.vercel.app/images/hero.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="bg-body-tertiary">
+<body>
 
-  <!-- Navigation -->
-  <nav class="navbar navbar-dark bg-primary sticky-top shadow">
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar py-2 text-center px-3">
+    <i class="bi bi-truck text-success me-1"></i> Free Express Delivery on orders over <strong>Rs 3,000</strong>
+    <span class="dot-sep d-none d-sm-inline">&bull;</span>
+    <span class="d-none d-sm-inline"><i class="bi bi-cash-coin text-success me-1"></i> Cash on Delivery Available</span>
+    <span class="dot-sep d-none d-md-inline">&bull;</span>
+    <span class="d-none d-md-inline"><i class="bi bi-shield-check text-success me-1"></i> 7-Day Easy Returns</span>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <nav class="navbar navbar-expand-md store-navbar sticky-top py-2">
     <div class="container">
-      <a class="navbar-brand fw-bold fs-4" href="#home"><i class="bi bi-bag-heart-fill text-white me-2"></i>Hemi's Store</a>
-      <div class="d-flex gap-2">
-        <a class="btn btn-light btn-sm rounded-pill px-3" href="#home"><i class="bi bi-house"></i> Home</a>
-        <a class="btn btn-success btn-sm rounded-pill px-3 fw-semibold" href="#admin"><i class="bi bi-person-lock"></i> <span id="adminLinkText">Admin Login</span></a>
-        <button class="btn btn-dark btn-sm rounded-pill px-3 d-none" id="logoutBtn"><i class="bi bi-box-arrow-right"></i> Logout</button>
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2 text-dark fs-5 mb-0" href="#home">
+        <span class="brand-mark"><i class="bi bi-bag-heart-fill"></i></span>
+        <span>Hemi's Store</span>
+      </a>
+
+      <div class="d-flex align-items-center gap-2 order-md-3">
+        <!-- Cart Trigger -->
+        <button class="cart-trigger-btn" type="button" id="openCartBtn" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-controls="cartOffcanvas">
+          <i class="bi bi-bag fs-6"></i>
+          <span class="d-none d-sm-inline">Cart</span>
+          <span class="cart-count-badge" id="navCartCount">0</span>
+        </button>
+
+        <!-- Admin / Dashboard Link -->
+        <a class="btn btn-ink btn-sm rounded-pill px-3 py-2 d-inline-flex align-items-center gap-1" href="#admin">
+          <i class="bi bi-speedometer2"></i>
+          <span id="adminLinkText">Admin</span>
+        </a>
+
+        <!-- Logout -->
+        <button class="btn btn-outline-danger btn-sm rounded-pill px-3 py-2 d-none" id="logoutBtn" title="Log out">
+          <i class="bi bi-box-arrow-right"></i> <span class="d-none d-sm-inline">Logout</span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse justify-content-center order-md-2">
+        <div class="d-flex align-items-center gap-1">
+          <a class="nav-pill-link" href="#home">Home</a>
+          <a class="nav-pill-link" href="#products" id="navShopLink">Shop</a>
+          <a class="nav-pill-link" href="#features">Why Us</a>
+        </div>
       </div>
     </div>
   </nav>
 
-  <!-- PAGE 1: Landing page -->
+  <!-- ==================== PAGE 1: STOREFRONT LANDING PAGE ==================== -->
   <main id="homeView">
-    <header class="bg-primary-subtle bg-gradient text-center py-5">
-      <div class="container py-2">
-      <div class="row align-items-center g-4">
-      <div class="col-lg-7 text-center text-lg-start">
-        <span class="badge text-bg-success rounded-pill px-3 py-2 mb-3 shadow-sm">Your online store</span>
-        <h1 class="display-4 fw-bold text-primary-emphasis">Find your next favourite product</h1>
-        <p class="lead">Browse our electronics, fashion, home, beauty items and more.</p>
-        <a class="btn btn-primary btn-lg rounded-pill px-4 me-2 mb-2 shadow" href="#products" id="browseBtn"><i class="bi bi-search"></i> Browse Products</a>
-        <a class="btn btn-success btn-lg rounded-pill px-4 mb-2 shadow" href="#admin"><i class="bi bi-person-lock"></i> Admin Login</a>
-      </div>
-      <div class="col-lg-5 text-center"><img src="images/hero.svg" class="img-fluid" alt="Headphones, watch, shoes, backpack and coffee maker"></div>
-      </div>
+    <!-- Hero -->
+    <header class="hero-section py-5">
+      <div class="container py-lg-3">
+        <div class="row align-items-center g-4 g-lg-5">
+          <div class="col-lg-6 text-center text-lg-start">
+            <div class="hero-eyebrow mb-3">
+              <i class="bi bi-stars"></i> New Arrivals &middot; 2026 Collection
+            </div>
+            <h1 class="hero-title mb-3">Everyday Essentials, Curated for Modern Living.</h1>
+            <p class="lead text-secondary mb-4">
+              Discover handpicked electronics, footwear, fashion, home appliances, and daily skincare — delivered fast straight to your doorstep.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-2 mb-4">
+              <a class="btn btn-brand btn-lg rounded-pill px-4 shadow-sm" href="#products" id="browseBtn">
+                <i class="bi bi-bag-check me-1"></i> Shop Collection
+              </a>
+              <button class="btn btn-outline-dark btn-lg rounded-pill px-4" type="button" id="heroOpenCartBtn">
+                <i class="bi bi-cart3 me-1"></i> View Cart (<span class="hero-cart-count">0</span>)
+              </button>
+            </div>
+            <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-4 text-secondary small pt-1">
+              <span><i class="bi bi-star-fill text-warning me-1"></i> <strong class="text-dark">4.9/5</strong> Customer Rating</span>
+              <span><i class="bi bi-patch-check-fill text-success me-1"></i> <strong class="text-dark">100%</strong> Genuine Brands</span>
+              <span><i class="bi bi-lightning-charge-fill text-primary me-1"></i> Same-Day Dispatch</span>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="hero-image-frame">
+              <img src="images/hero.jpg" alt="Curated collection of headphones, smartwatch, sneakers, wallet, and coffee">
+              <div class="hero-float-card top-right">
+                <span class="hero-float-icon bg-success-subtle text-success"><i class="bi bi-truck"></i></span>
+                <div>
+                  <div class="fw-bold text-dark lh-sm">Free Delivery</div>
+                  <div class="text-secondary" style="font-size: 0.74rem;">On orders Rs 3,000+</div>
+                </div>
+              </div>
+              <div class="hero-float-card bottom-left">
+                <span class="hero-float-icon bg-warning-subtle text-warning"><i class="bi bi-award-fill"></i></span>
+                <div>
+                  <div class="fw-bold text-dark lh-sm"><span id="statProducts">0</span> Curated Products</div>
+                  <div class="text-secondary" style="font-size: 0.74rem;"><span id="statCopies">0</span> items in stock &middot; <span id="statCategories">0</span> categories</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </header>
 
-    <div class="container mt-4">
-      <div class="row g-3 text-center">
-        <div class="col-4"><div class="card border-0 shadow-sm"><div class="card-body"><div class="h2 fw-bold text-primary mb-0" id="statProducts">0</div><small class="text-secondary">Products</small></div></div></div>
-        <div class="col-4"><div class="card border-0 shadow-sm"><div class="card-body"><div class="h2 fw-bold text-success mb-0" id="statCopies">0</div><small class="text-secondary">Items in stock</small></div></div></div>
-        <div class="col-4"><div class="card border-0 shadow-sm"><div class="card-body"><div class="h2 fw-bold text-danger mb-0" id="statCategories">0</div><small class="text-secondary">Categories</small></div></div></div>
+    <!-- Trust / Value Strip -->
+    <section class="container mt-4" id="features">
+      <div class="row g-3">
+        <div class="col-6 col-lg-3">
+          <div class="feature-card">
+            <span class="feature-icon bg-success-subtle text-success"><i class="bi bi-truck"></i></span>
+            <div>
+              <div class="fw-bold small">Express Shipping</div>
+              <div class="text-secondary" style="font-size: 0.78rem;">Free above Rs 3,000</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="feature-card">
+            <span class="feature-icon bg-primary-subtle text-primary"><i class="bi bi-cash-stack"></i></span>
+            <div>
+              <div class="fw-bold small">Cash on Delivery</div>
+              <div class="text-secondary" style="font-size: 0.78rem;">Pay when it arrives</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="feature-card">
+            <span class="feature-icon bg-warning-subtle text-warning"><i class="bi bi-shield-check"></i></span>
+            <div>
+              <div class="fw-bold small">Verified Quality</div>
+              <div class="text-secondary" style="font-size: 0.78rem;">Trusted local suppliers</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="feature-card">
+            <span class="feature-icon bg-danger-subtle text-danger"><i class="bi bi-arrow-repeat"></i></span>
+            <div>
+              <div class="fw-bold small">Easy Returns</div>
+              <div class="text-secondary" style="font-size: 0.78rem;">7-day hassle-free policy</div>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
 
+    <!-- Product Catalog Section -->
     <section class="container py-5" id="products">
-      <div class="row g-2 align-items-center mb-4">
-        <div class="col-md"><h2 class="fw-bold mb-0">Our Products</h2></div>
-        <div class="col-md-4"><input type="search" class="form-control rounded-pill" id="searchBox" placeholder="Search product or brand..." aria-label="Search"></div>
-        <div class="col-md-3"><select class="form-select rounded-pill" id="categoryFilter" aria-label="Category"></select></div>
+      <div class="row g-3 align-items-end mb-3">
+        <div class="col-lg-5">
+          <span class="text-uppercase fw-bold text-success small" style="letter-spacing: 0.08em;">Shop Catalog</span>
+          <h2 class="fw-bold mb-0 mt-1">Featured Products</h2>
+          <p class="text-secondary small mb-0 mt-1" id="catalogCountText">Showing all available products</p>
+        </div>
+        <div class="col-sm-7 col-lg-4">
+          <div class="search-input-wrap">
+            <i class="bi bi-search"></i>
+            <input type="search" class="form-control rounded-pill bg-white" id="searchBox" placeholder="Search products, brands, or colours..." aria-label="Search products">
+          </div>
+        </div>
+        <div class="col-sm-5 col-lg-3">
+          <select class="form-select rounded-pill bg-white" id="sortFilter" aria-label="Sort products">
+            <option value="newest">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name-asc">Name: A to Z</option>
+          </select>
+        </div>
       </div>
-      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4" id="productCards"></div>
+
+      <!-- Category Quick-Filter Pills + Hidden Select Sync -->
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+        <div class="category-pills" id="categoryPills"></div>
+        <select class="form-select form-select-sm d-none" id="categoryFilter" aria-label="Category"></select>
+      </div>
+
+      <!-- Product Grid -->
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4" id="productCards"></div>
     </section>
   </main>
 
-  <!-- Admin login -->
+  <!-- ==================== ADMIN LOGIN VIEW ==================== -->
   <main id="loginView" class="container py-5 d-none">
-    <div class="row justify-content-center">
-      <div class="col-sm-9 col-md-6 col-lg-4">
+    <div class="row justify-content-center my-4">
+      <div class="col-sm-10 col-md-6 col-lg-4">
         <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
-          <div class="card-header bg-primary bg-gradient rounded-0 text-white text-center py-4 border-0">
-            <i class="bi bi-shield-lock display-4"></i>
-            <h2 class="h4 mb-0">Admin Login</h2>
+          <div class="admin-hero-banner rounded-0 text-center py-4 px-3">
+            <span class="d-inline-flex align-items-center justify-content-center rounded-circle bg-white bg-opacity-10 mb-2" style="width: 58px; height: 58px;">
+              <i class="bi bi-shield-lock fs-2 text-white"></i>
+            </span>
+            <h2 class="h4 fw-bold mb-1">Admin Sign In</h2>
+            <p class="small text-white-50 mb-0">Manage customer orders &amp; store inventory</p>
           </div>
-          <form class="card-body p-4" id="loginForm">
-            <div class="alert alert-danger py-2 d-none" id="loginError"></div>
+          <form class="card-body p-4 bg-white" id="loginForm">
+            <div class="alert alert-danger py-2 small d-none" id="loginError"></div>
             <div class="form-floating mb-3">
               <input type="text" class="form-control" id="username" name="username" placeholder="Username" required autocomplete="username">
               <label for="username">Username</label>
@@ -76,60 +219,590 @@
               <input type="password" class="form-control" id="password" name="password" placeholder="Password" required autocomplete="current-password">
               <label for="password">Password</label>
             </div>
-            <button class="btn btn-primary btn-lg w-100" type="submit">Log in</button>
+            <button class="btn btn-brand btn-lg w-100 rounded-pill mb-3" type="submit">
+              <i class="bi bi-box-arrow-in-right me-1"></i> Sign In to Dashboard
+            </button>
+            <div class="text-center">
+              <a href="#home" class="small text-secondary text-decoration-none"><i class="bi bi-arrow-left"></i> Back to Storefront</a>
+            </div>
           </form>
         </div>
       </div>
     </div>
   </main>
 
-  <!-- PAGE 2: Admin dashboard -->
+  <!-- ==================== PAGE 2: ADMIN DASHBOARD ==================== -->
   <main id="adminView" class="container-fluid py-4 px-lg-4 d-none">
-    <div class="card bg-primary-subtle border-0 rounded-4 shadow-sm mb-4">
-      <div class="card-body p-4">
-        <h2 class="fw-bold mb-1"><i class="bi bi-speedometer2 text-primary"></i> Admin Dashboard</h2>
-        <p class="mb-0 text-body">Type in the top row and press <b>+</b> to add a product. Use the pencil to edit a row and the bin to remove it.</p>
+    <!-- Dashboard Header -->
+    <div class="admin-hero-banner p-4 mb-4 shadow-sm">
+      <div class="row align-items-center g-3">
+        <div class="col-md">
+          <span class="badge bg-success bg-opacity-25 text-white border border-success border-opacity-50 rounded-pill mb-2">
+            <i class="bi bi-circle-fill text-success me-1" style="font-size: 0.5rem;"></i> Store Live
+          </span>
+          <h2 class="fw-bold mb-1"><i class="bi bi-speedometer2 me-2"></i>Hemi's Store Admin Dashboard</h2>
+          <p class="mb-0 text-white-50 small">Track incoming customer orders in real time and manage your product catalog.</p>
+        </div>
+        <div class="col-md-auto d-flex flex-wrap gap-2">
+          <button class="btn btn-light btn-sm rounded-pill px-3 fw-semibold" id="refreshDashboardBtn">
+            <i class="bi bi-arrow-clockwise me-1"></i> Refresh
+          </button>
+          <a class="btn btn-outline-light btn-sm rounded-pill px-3" href="#home">
+            <i class="bi bi-shop me-1"></i> View Storefront
+          </a>
+        </div>
       </div>
     </div>
-    <div class="card border-0 shadow-sm rounded-4">
-      <div class="card-body">
-        <table class="table table-striped table-hover table-bordered align-middle text-nowrap w-100" id="productsTable">
-          <thead>
-            <tr class="table-primary">
-              <th>Actions</th><th>Product Name</th><th>Brand</th><th>Code</th><th>Category</th><th>Supplier</th>
-              <th>Year</th><th>Price (Rs)</th><th>Qty</th><th>Colour</th><th>Description</th><th>ID</th>
-            </tr>
-            <tr class="table-light" id="newRow"></tr>
-          </thead>
-          <tbody></tbody>
-        </table>
+
+    <!-- Dashboard KPI Cards -->
+    <div class="row g-3 mb-4">
+      <div class="col-sm-6 col-xl-3">
+        <div class="kpi-card d-flex align-items-center justify-content-between">
+          <div>
+            <div class="text-secondary small fw-semibold mb-1">Total Orders</div>
+            <div class="h3 fw-bold mb-0" id="kpiTotalOrders">0</div>
+            <small class="text-warning fw-semibold" id="kpiPendingOrders">0 pending</small>
+          </div>
+          <span class="kpi-icon bg-primary-subtle text-primary"><i class="bi bi-receipt-cutoff"></i></span>
+        </div>
+      </div>
+      <div class="col-sm-6 col-xl-3">
+        <div class="kpi-card d-flex align-items-center justify-content-between">
+          <div>
+            <div class="text-secondary small fw-semibold mb-1">Total Revenue</div>
+            <div class="h3 fw-bold mb-0" id="kpiRevenue">Rs 0</div>
+            <small class="text-success fw-semibold">Active &amp; completed orders</small>
+          </div>
+          <span class="kpi-icon bg-success-subtle text-success"><i class="bi bi-currency-exchange"></i></span>
+        </div>
+      </div>
+      <div class="col-sm-6 col-xl-3">
+        <div class="kpi-card d-flex align-items-center justify-content-between">
+          <div>
+            <div class="text-secondary small fw-semibold mb-1">Products Listed</div>
+            <div class="h3 fw-bold mb-0" id="kpiProducts">0</div>
+            <small class="text-secondary" id="kpiTotalStock">0 total units in stock</small>
+          </div>
+          <span class="kpi-icon bg-info-subtle text-info"><i class="bi bi-box-seam"></i></span>
+        </div>
+      </div>
+      <div class="col-sm-6 col-xl-3">
+        <div class="kpi-card d-flex align-items-center justify-content-between">
+          <div>
+            <div class="text-secondary small fw-semibold mb-1">Low / Out of Stock</div>
+            <div class="h3 fw-bold mb-0" id="kpiLowStock">0</div>
+            <small class="text-danger fw-semibold">5 or fewer units left</small>
+          </div>
+          <span class="kpi-icon bg-danger-subtle text-danger"><i class="bi bi-exclamation-triangle"></i></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard Tabs -->
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+      <ul class="nav nav-pills admin-tabs" id="adminTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active d-inline-flex align-items-center gap-2" id="orders-tab" data-bs-toggle="pill" data-bs-target="#ordersPane" type="button" role="tab">
+            <i class="bi bi-bag-check"></i> Customer Orders
+            <span class="badge rounded-pill text-bg-success" id="tabOrdersBadge">0</span>
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link d-inline-flex align-items-center gap-2" id="products-tab" data-bs-toggle="pill" data-bs-target="#productsPane" type="button" role="tab">
+            <i class="bi bi-box-seam"></i> Products Inventory
+            <span class="badge rounded-pill text-bg-secondary" id="tabProductsBadge">0</span>
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <div class="tab-content">
+      <!-- TAB 1: Customer Orders -->
+      <div class="tab-pane fade show active" id="ordersPane" role="tabpanel">
+        <div class="card border-0 shadow-sm rounded-4">
+          <div class="card-header bg-white border-bottom py-3 px-4 d-flex flex-wrap align-items-center justify-content-between gap-2 rounded-top-4">
+            <div>
+              <h5 class="fw-bold mb-0"><i class="bi bi-receipt text-success me-2"></i>Incoming Customer Orders</h5>
+              <small class="text-secondary">Orders placed at checkout appear here automatically. Click the eye icon to inspect full order details.</small>
+            </div>
+          </div>
+          <div class="card-body p-4">
+            <table class="table table-hover align-middle w-100" id="ordersTable">
+              <thead class="table-light">
+                <tr>
+                  <th>Order #</th>
+                  <th>Date</th>
+                  <th>Customer</th>
+                  <th>Items</th>
+                  <th>Payment</th>
+                  <th>Total (Rs)</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                  <th>ID</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Products Inventory -->
+      <div class="tab-pane fade" id="productsPane" role="tabpanel">
+        <div class="card border-0 shadow-sm rounded-4">
+          <div class="card-header bg-white border-bottom py-3 px-4 rounded-top-4">
+            <h5 class="fw-bold mb-0"><i class="bi bi-boxes text-primary me-2"></i>Products Inventory</h5>
+            <small class="text-secondary">Type in the top row and press <b>+</b> to add a product. Use the pencil to edit a row and the bin to remove it.</small>
+          </div>
+          <div class="card-body p-4">
+            <table class="table table-striped table-hover table-bordered align-middle text-nowrap w-100" id="productsTable">
+              <thead>
+                <tr class="table-light">
+                  <th>Actions</th><th>Product Name</th><th>Brand</th><th>Code</th><th>Category</th><th>Supplier</th>
+                  <th>Year</th><th>Price (Rs)</th><th>Qty</th><th>Colour</th><th>Description</th><th>ID</th>
+                </tr>
+                <tr class="table-success bg-opacity-10" id="newRow"></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </div>
   </main>
 
-  <footer class="bg-primary text-white text-center py-3 mt-4">
-    <small>&copy; 2026 Hemi's Store &middot; Web Technologies Assignment</small>
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="store-footer pt-5 pb-4 mt-5">
+    <div class="container">
+      <div class="row g-4 pb-4 border-bottom border-secondary border-opacity-25">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="brand-mark bg-success"><i class="bi bi-bag-heart-fill"></i></span>
+            <span class="fs-5 fw-bold text-white">Hemi's Store</span>
+          </div>
+          <p class="small text-secondary mb-3">
+            Your trusted destination for everyday electronics, lifestyle accessories, footwear, fashion, and home essentials with fast delivery across Pakistan.
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="payment-chip"><i class="bi bi-cash-coin text-success"></i> Cash on Delivery</span>
+            <span class="payment-chip"><i class="bi bi-credit-card text-info"></i> Cards</span>
+            <span class="payment-chip"><i class="bi bi-phone text-warning"></i> JazzCash / EasyPaisa</span>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2 offset-lg-1">
+          <h6 class="small text-uppercase mb-3">Shop</h6>
+          <ul class="list-unstyled small d-grid gap-2 mb-0">
+            <li><a href="#products">All Products</a></li>
+            <li><a href="#features">Why Hemi's Store</a></li>
+            <li><a href="#admin">Admin Portal</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6 class="small text-uppercase mb-3">Customer Care</h6>
+          <ul class="list-unstyled small d-grid gap-2 mb-0">
+            <li><span class="text-secondary">7-Day Easy Returns</span></li>
+            <li><span class="text-secondary">Free Delivery Rs 3,000+</span></li>
+            <li><span class="text-secondary">Verified Suppliers</span></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h6 class="small text-uppercase mb-3">Contact Support</h6>
+          <ul class="list-unstyled small text-secondary d-grid gap-2 mb-0">
+            <li><i class="bi bi-envelope me-2 text-success"></i> support@hemisstore.pk</li>
+            <li><i class="bi bi-telephone me-2 text-success"></i> +92 300 1234567</li>
+            <li><i class="bi bi-geo-alt me-2 text-success"></i> Lahore, Pakistan</li>
+          </ul>
+        </div>
+      </div>
+      <div class="d-flex flex-wrap justify-content-between align-items-center pt-3 small text-secondary">
+        <span>&copy; 2026 Hemi's Store. All rights reserved.</span>
+        <span>Powered by Vercel &amp; Supabase</span>
+      </div>
+    </div>
   </footer>
 
-  <!-- Messages -->
-  <div class="toast-container position-fixed bottom-0 end-0 p-3">
-    <div class="toast border-0" id="toast" role="alert">
-      <div class="d-flex"><div class="toast-body" id="toastText"></div>
-        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button></div>
+  <!-- ==================== SLIDE-OVER SHOPPING CART DRAWER ==================== -->
+  <div class="offcanvas offcanvas-end cart-offcanvas" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+    <div class="offcanvas-header border-bottom py-3">
+      <div>
+        <h5 class="offcanvas-title fw-bold mb-0" id="cartOffcanvasLabel">
+          <i class="bi bi-bag-fill text-success me-2"></i>Your Shopping Cart
+        </h5>
+        <small class="text-secondary" id="cartDrawerSubtitle">0 items selected</small>
+      </div>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+
+    <div class="offcanvas-body d-flex flex-column p-3">
+      <!-- Free Shipping Progress -->
+      <div class="shipping-progress-box mb-3 d-none" id="shippingProgressBox">
+        <div class="d-flex justify-content-between align-items-center small mb-1">
+          <span id="shippingProgressText" class="fw-semibold"></span>
+          <span id="shippingProgressPct" class="text-secondary"></span>
+        </div>
+        <div class="progress" style="height: 6px;">
+          <div class="progress-bar bg-success" id="shippingProgressBar" role="progressbar" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Empty Cart State -->
+      <div class="text-center my-auto py-5" id="emptyCartState">
+        <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-light text-secondary mb-3" style="width: 76px; height: 76px;">
+          <i class="bi bi-bag-x fs-1"></i>
+        </div>
+        <h6 class="fw-bold mb-1">Your cart is empty</h6>
+        <p class="text-secondary small mb-3">Looks like you haven't added any products yet.</p>
+        <button type="button" class="btn btn-brand rounded-pill px-4" data-bs-dismiss="offcanvas">Start Shopping</button>
+      </div>
+
+      <!-- Cart Items List -->
+      <div class="flex-grow-1 overflow-auto pe-1 d-none" id="cartItemsList"></div>
+    </div>
+
+    <!-- Cart Footer -->
+    <div class="border-top bg-light p-3 d-none" id="cartFooter">
+      <div class="d-flex justify-content-between small text-secondary mb-1">
+        <span>Subtotal</span>
+        <span id="cartSubtotal" class="fw-semibold text-dark">Rs 0</span>
+      </div>
+      <div class="d-flex justify-content-between small text-secondary mb-2">
+        <span>Delivery</span>
+        <span id="cartShipping" class="fw-semibold text-success">FREE</span>
+      </div>
+      <div class="d-flex justify-content-between align-items-center border-top pt-2 mb-3">
+        <span class="fw-bold">Estimated Total</span>
+        <span class="fs-5 fw-bold text-dark price-tag" id="cartTotal">Rs 0</span>
+      </div>
+      <button type="button" class="btn btn-brand btn-lg w-100 rounded-pill mb-2" id="proceedToCheckoutBtn">
+        Proceed to Checkout <i class="bi bi-arrow-right ms-1"></i>
+      </button>
+      <button type="button" class="btn btn-link btn-sm text-secondary text-decoration-none w-100" id="clearCartBtn">
+        Clear cart
+      </button>
     </div>
   </div>
 
-  <!-- Delete confirmation -->
+  <!-- ==================== PRODUCT QUICK VIEW MODAL ==================== -->
+  <div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
+        <div class="modal-body p-0">
+          <div class="row g-0">
+            <div class="col-md-6 bg-light position-relative">
+              <img id="qvImage" src="images/box.jpg" alt="" class="w-100 h-100 object-fit-cover" style="min-height: 300px;">
+              <span class="badge-glass position-absolute top-0 start-0 m-3" id="qvCategory"></span>
+            </div>
+            <div class="col-md-6 p-4 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start mb-1">
+                <span class="product-brand" id="qvBrand"></span>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <h3 class="h4 fw-bold mb-1" id="qvName"></h3>
+              <div class="d-flex align-items-center gap-2 mb-3">
+                <span class="star-rating" id="qvStars"></span>
+                <span class="small text-secondary" id="qvReviews"></span>
+                <span class="ms-auto" id="qvStockBadge"></span>
+              </div>
+              <div class="fs-3 fw-bold price-tag mb-3" id="qvPrice"></div>
+              <p class="text-secondary small mb-3" id="qvDescription"></p>
+              <div class="bg-light rounded-3 p-3 small mb-4">
+                <div class="row g-2">
+                  <div class="col-6"><span class="text-secondary">Colour:</span> <strong id="qvColor"></strong></div>
+                  <div class="col-6"><span class="text-secondary">SKU:</span> <strong id="qvCode"></strong></div>
+                  <div class="col-6"><span class="text-secondary">Supplier:</span> <strong id="qvSupplier"></strong></div>
+                  <div class="col-6"><span class="text-secondary">Year:</span> <strong id="qvYear"></strong></div>
+                </div>
+              </div>
+              <div class="mt-auto d-flex align-items-center gap-2">
+                <div class="qty-stepper" id="qvQtyWrap">
+                  <button type="button" id="qvQtyMinus" aria-label="Decrease quantity">&minus;</button>
+                  <span id="qvQtyValue">1</span>
+                  <button type="button" id="qvQtyPlus" aria-label="Increase quantity">+</button>
+                </div>
+                <button type="button" class="btn btn-brand flex-grow-1 rounded-pill py-2" id="qvAddToCartBtn">
+                  <i class="bi bi-bag-plus me-1"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CHECKOUT MODAL ==================== -->
+  <div class="modal fade" id="checkoutModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <form id="checkoutForm" class="modal-content border-0 rounded-4 overflow-hidden shadow-lg" novalidate>
+        <div class="modal-header border-bottom bg-white py-3 px-4">
+          <div>
+            <h5 class="modal-title fw-bold mb-0"><i class="bi bi-lock-fill text-success me-2"></i>Secure Checkout</h5>
+            <small class="text-secondary">Complete your shipping details and click Proceed to place your order.</small>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body p-4 bg-light bg-opacity-50">
+            <div class="alert alert-danger py-2 small d-none" id="checkoutError"></div>
+
+            <div class="row g-4">
+              <!-- Left Column: Shipping & Payment -->
+              <div class="col-lg-7">
+                <div class="card border-0 shadow-sm rounded-4 mb-3">
+                  <div class="card-body p-4">
+                    <h6 class="fw-bold mb-3"><span class="badge rounded-pill text-bg-dark me-2">1</span>Shipping Information</h6>
+                    <div class="row g-3">
+                      <div class="col-md-6">
+                        <label for="coName" class="form-label small fw-semibold">Full Name <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="coName" name="customer_name" placeholder="e.g. Ali Raza" required maxlength="120">
+                      </div>
+                      <div class="col-md-6">
+                        <label for="coPhone" class="form-label small fw-semibold">Phone Number <span class="text-danger">*</span></label>
+                        <input type="tel" class="form-control" id="coPhone" name="customer_phone" placeholder="e.g. 0300-1234567" required maxlength="40">
+                      </div>
+                      <div class="col-md-6">
+                        <label for="coEmail" class="form-label small fw-semibold">Email Address <span class="text-secondary fw-normal">(Optional)</span></label>
+                        <input type="email" class="form-control" id="coEmail" name="customer_email" placeholder="you@example.com" maxlength="150">
+                      </div>
+                      <div class="col-md-6">
+                        <label for="coCity" class="form-label small fw-semibold">City <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="coCity" name="city" placeholder="e.g. Lahore, Karachi, Islamabad" required maxlength="80">
+                      </div>
+                      <div class="col-12">
+                        <label for="coAddress" class="form-label small fw-semibold">Full Delivery Address <span class="text-danger">*</span></label>
+                        <textarea class="form-control" id="coAddress" name="shipping_address" rows="2" placeholder="House / Street / Area / Landmark" required maxlength="300"></textarea>
+                      </div>
+                      <div class="col-12">
+                        <label for="coNotes" class="form-label small fw-semibold">Order Note <span class="text-secondary fw-normal">(Optional)</span></label>
+                        <input type="text" class="form-control" id="coNotes" name="notes" placeholder="Any delivery instructions..." maxlength="300">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card border-0 shadow-sm rounded-4">
+                  <div class="card-body p-4">
+                    <h6 class="fw-bold mb-3"><span class="badge rounded-pill text-bg-dark me-2">2</span>Payment Method</h6>
+                    <div class="d-grid gap-2" id="paymentOptions">
+                      <label class="payment-option selected">
+                        <input class="form-check-input mt-0" type="radio" name="payment_method" value="Cash on Delivery" checked>
+                        <i class="bi bi-cash-coin fs-4 text-success"></i>
+                        <div class="payment-content">
+                          <div class="fw-bold small">Cash on Delivery (COD)</div>
+                          <div class="text-secondary" style="font-size: 0.78rem;">Pay cash cleanly at your doorstep upon delivery</div>
+                        </div>
+                      </label>
+                      <label class="payment-option">
+                        <input class="form-check-input mt-0" type="radio" name="payment_method" value="Bank Transfer / JazzCash / EasyPaisa">
+                        <i class="bi bi-phone fs-4 text-primary"></i>
+                        <div class="payment-content">
+                          <div class="fw-bold small">JazzCash / EasyPaisa / Bank Transfer</div>
+                          <div class="text-secondary" style="font-size: 0.78rem;">Fast digital wallet or online bank transfer</div>
+                        </div>
+                      </label>
+                      <label class="payment-option">
+                        <input class="form-check-input mt-0" type="radio" name="payment_method" value="Credit / Debit Card">
+                        <i class="bi bi-credit-card-2-front fs-4 text-dark"></i>
+                        <div class="payment-content">
+                          <div class="fw-bold small">Credit / Debit Card</div>
+                          <div class="text-secondary" style="font-size: 0.78rem;">Visa &amp; Mastercard accepted</div>
+                        </div>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Column: Order Summary -->
+              <div class="col-lg-5">
+                <div class="card border-0 shadow-sm rounded-4 sticky-lg-top" style="top: 1rem;">
+                  <div class="card-body p-4">
+                    <h6 class="fw-bold mb-3"><i class="bi bi-bag-check text-success me-2"></i>Order Summary</h6>
+                    <div id="checkoutItemsList" class="mb-3" style="max-height: 290px; overflow-y: auto;"></div>
+
+                    <div class="border-top pt-3 small">
+                      <div class="d-flex justify-content-between text-secondary mb-1">
+                        <span>Subtotal</span>
+                        <span id="coSubtotal" class="fw-semibold text-dark">Rs 0</span>
+                      </div>
+                      <div class="d-flex justify-content-between text-secondary mb-2">
+                        <span>Delivery Fee</span>
+                        <span id="coShipping" class="fw-semibold text-success">FREE</span>
+                      </div>
+                      <div class="d-flex justify-content-between align-items-center border-top pt-2 mt-2">
+                        <span class="fw-bold fs-6">Total Payable</span>
+                        <span class="fs-4 fw-bold price-tag text-success" id="coTotal">Rs 0</span>
+                      </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-brand btn-lg w-100 rounded-pill mt-4" id="checkoutProceedBtn">
+                      <i class="bi bi-check2-circle me-1"></i> Proceed
+                    </button>
+                    <p class="text-center text-secondary mt-2 mb-0" style="font-size: 0.76rem;">
+                      <i class="bi bi-shield-lock me-1"></i>Your order will be confirmed immediately.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== THANKS FOR COMING MODAL ==================== -->
+  <div class="modal fade" id="thankYouModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4 shadow-lg text-center overflow-hidden">
+        <div class="modal-body p-4 p-sm-5">
+          <div class="thankyou-icon-ring mb-3">
+            <i class="bi bi-check-lg"></i>
+          </div>
+          <h2 class="fw-bold mb-2">Thanks for coming!</h2>
+          <p class="text-secondary mb-4">
+            Your order has been placed successfully. We appreciate you shopping at <strong>Hemi's Store</strong>!
+          </p>
+
+          <div class="bg-light border rounded-4 p-3 text-start small mb-4">
+            <div class="d-flex justify-content-between mb-2">
+              <span class="text-secondary">Order Number</span>
+              <span class="fw-bold text-dark" id="tyOrderNumber">#ORD-0000</span>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+              <span class="text-secondary">Customer</span>
+              <span class="fw-semibold text-dark" id="tyCustomer"></span>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+              <span class="text-secondary">Items</span>
+              <span class="fw-semibold text-dark" id="tyItemCount"></span>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+              <span class="text-secondary">Payment Method</span>
+              <span class="fw-semibold text-dark" id="tyPayment"></span>
+            </div>
+            <div class="d-flex justify-content-between border-top pt-2 mt-2">
+              <span class="fw-bold text-dark">Total Amount</span>
+              <span class="fw-bold text-success fs-6" id="tyTotal">Rs 0</span>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-brand btn-lg rounded-pill px-5 w-100" data-bs-dismiss="modal">
+            Continue Shopping
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN: ORDER DETAILS MODAL ==================== -->
+  <div class="modal fade" id="orderDetailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 rounded-4 shadow-lg">
+        <div class="modal-header border-bottom">
+          <div>
+            <h5 class="modal-title fw-bold mb-0">Order <span id="odNumber" class="text-success"></span></h5>
+            <small class="text-secondary" id="odDate"></small>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <div class="bg-light rounded-3 p-3 h-100 small">
+                <div class="fw-bold text-uppercase text-secondary mb-2" style="font-size: 0.72rem; letter-spacing: 0.06em;">Customer Details</div>
+                <div class="fw-bold text-dark fs-6 mb-1" id="odCustomerName"></div>
+                <div class="text-secondary"><i class="bi bi-telephone me-1"></i> <span id="odCustomerPhone"></span></div>
+                <div class="text-secondary" id="odEmailRow"><i class="bi bi-envelope me-1"></i> <span id="odCustomerEmail"></span></div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="bg-light rounded-3 p-3 h-100 small">
+                <div class="fw-bold text-uppercase text-secondary mb-2" style="font-size: 0.72rem; letter-spacing: 0.06em;">Shipping &amp; Payment</div>
+                <div class="text-dark fw-semibold mb-1"><i class="bi bi-geo-alt me-1 text-success"></i> <span id="odAddress"></span></div>
+                <div class="text-secondary mb-1">City: <strong id="odCity" class="text-dark"></strong></div>
+                <div class="text-secondary">Payment: <strong id="odPayment" class="text-dark"></strong></div>
+                <div class="text-secondary mt-1 d-none" id="odNotesRow">Note: <em id="odNotes"></em></div>
+              </div>
+            </div>
+          </div>
+
+          <h6 class="fw-bold mb-2">Ordered Items</h6>
+          <div class="table-responsive">
+            <table class="table table-bordered align-middle small mb-3">
+              <thead class="table-light">
+                <tr>
+                  <th>Product</th>
+                  <th>Code</th>
+                  <th class="text-end">Unit Price</th>
+                  <th class="text-center">Qty</th>
+                  <th class="text-end">Line Total</th>
+                </tr>
+              </thead>
+              <tbody id="odItemsBody"></tbody>
+            </table>
+          </div>
+
+          <div class="row justify-content-end">
+            <div class="col-sm-6 col-md-5 small">
+              <div class="d-flex justify-content-between text-secondary mb-1">
+                <span>Subtotal</span><span id="odSubtotal" class="fw-semibold text-dark"></span>
+              </div>
+              <div class="d-flex justify-content-between text-secondary mb-2">
+                <span>Delivery</span><span id="odShipping" class="fw-semibold text-dark"></span>
+              </div>
+              <div class="d-flex justify-content-between border-top pt-2 fw-bold fs-6">
+                <span>Grand Total</span><span id="odTotal" class="text-success"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-top">
+          <span class="me-auto small text-secondary">Status: <span id="odStatusBadge" class="badge rounded-pill"></span></span>
+          <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DELETE CONFIRMATION MODALS ==================== -->
   <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content">
-        <div class="modal-header bg-danger text-white"><h5 class="modal-title">Delete product</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-content border-0 rounded-4 overflow-hidden shadow">
+        <div class="modal-header bg-danger text-white">
+          <h5 class="modal-title fw-bold">Delete product</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
         <div class="modal-body">Are you sure you want to delete <b id="deleteTitle"></b>?</div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-          <button type="button" class="btn btn-danger" id="confirmDelete">Delete</button>
+          <button type="button" class="btn btn-light rounded-pill px-3" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-danger rounded-pill px-4" id="confirmDelete">Delete</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="deleteOrderModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4 overflow-hidden shadow">
+        <div class="modal-header bg-danger text-white">
+          <h5 class="modal-title fw-bold">Delete order</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">Are you sure you want to permanently delete order <b id="deleteOrderTitle"></b>?</div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light rounded-pill px-3" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-danger rounded-pill px-4" id="confirmDeleteOrder">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Messages -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1090;">
+    <div class="toast border-0 shadow-lg rounded-3" id="toast" role="alert">
+      <div class="d-flex align-items-center">
+        <div class="toast-body fw-medium" id="toastText"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
       </div>
     </div>
   </div>
